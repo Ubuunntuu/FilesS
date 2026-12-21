@@ -1,0 +1,53 @@
+# Rust / Tauri build output
+/src-tauri/target/
+/src-tauri/gen/schemas/
+**/*.rs.bk
+
+# Node
+node_modules/
+.pnpm-store/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Frontend build output
+/dist/
+/dist-ssr/
+*.tsbuildinfo
+.vite/
+coverage/
+
+# Packaging output
+/packaging/flatpak/build-dir/
+/packaging/flatpak/.flatpak-builder/
+/packaging/flatpak/repo/
+*.flatpak
+*.AppImage
+*.rpm
+*.deb
+
+# IDE / editor
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
+credentials*.json
+
+# Local caches / temp
+.cache/
+tmp/
+*.log
+bench-results/*.tmp
+.claude/settings.local.json

@@ -1,0 +1,59 @@
+[package]
+name = "filess"
+version = "0.1.0"
+description = "FilesS — a fast, lightweight, customizable Linux file manager"
+authors = ["FilesS contributors"]
+edition = "2021"
+rust-version = "1.85"
+default-run = "filess"
+
+[lib]
+name = "filess_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "filess"
+path = "src/main.rs"
+
+# Benchmarks are an example so the bundler never ships them:
+# cargo run --release --example filess-bench -- --dir PATH
+[[example]]
+name = "filess-bench"
+path = "benchmarks/bench.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset", "image-png"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+parking_lot = "0.12"
+libc = "0.2"
+dirs = "6"
+walkdir = "2"
+notify = { version = "8", default-features = false, features = ["macos_fsevent"] }
+trash = "5"
+mime_guess = "2"
+regex = "1"
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "tiff", "ico"] }
+zip = { version = "2", default-features = false, features = ["deflate", "bzip2", "aes-crypto", "time"] }
+tar = "0.4"
+flate2 = "1"
+sevenz-rust2 = { version = "0.20", features = ["compress", "aes256"] }
+sha2 = "0.10"
+md-5 = "0.10"
+portable-pty = "0.9"
+base64 = "0.22"
+similar = "2"
+
+[dev-dependencies]
+tempfile = "3"
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "unwind"
+strip = true
