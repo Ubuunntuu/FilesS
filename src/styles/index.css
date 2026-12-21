@@ -329,3 +329,14 @@ select.field {
 .xterm .xterm-viewport {
   background-color: transparent !important;
 }
+
+/* Horizontal strips (breadcrumbs, tabs) scroll without a visible bar.
+   WebKitGTK ignores `scrollbar-width: none` once ::-webkit-scrollbar is styled. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

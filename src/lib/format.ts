@@ -82,3 +82,8 @@ export function kindLabel(kind: string, mime: string, name: string): string {
       return ext ? `${ext} file` : mime === "application/octet-stream" ? "File" : mime;
   }
 }
+
+/** Let a vertical mouse wheel scroll a horizontal strip (breadcrumbs, tabs). */
+export function wheelToHorizontal(e: { deltaX: number; deltaY: number; currentTarget: HTMLElement }) {
+  if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) e.currentTarget.scrollLeft += e.deltaY;
+}

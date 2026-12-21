@@ -1,3 +1,4 @@
+import { wheelToHorizontal } from "../../lib/format";
 import { ChevronRight, Clock, HardDrive, Home, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { navigate } from "../../actions/nav";
@@ -141,7 +142,7 @@ export function LocationBar({ paneId, compact = false, focusSignal = 0 }: { pane
         }
       }}
     >
-      <div ref={crumbsRef} className="flex min-w-0 flex-1 items-center overflow-x-auto px-1 [scrollbar-width:none]" onDoubleClick={() => setEditing(true)}>
+      <div ref={crumbsRef} className="flex min-w-0 flex-1 items-center overflow-x-auto px-1 no-scrollbar" onWheel={wheelToHorizontal} onDoubleClick={() => setEditing(true)}>
         {crumbs.map((c, i) => {
           const last = i === crumbs.length - 1;
           return (

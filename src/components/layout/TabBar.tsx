@@ -1,3 +1,4 @@
+import { wheelToHorizontal } from "../../lib/format";
 import { Clock, Columns2, Folder, Home, Plus, Trash2, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { closeTab, openTab } from "../../actions/nav";
@@ -21,7 +22,7 @@ export function TabBar() {
   const startX = useRef(0);
 
   return (
-    <div className="flex h-9 shrink-0 items-end gap-0.5 overflow-x-auto px-2 pt-1 [scrollbar-width:none]" role="tablist" aria-label="Tabs">
+    <div className="flex h-9 shrink-0 items-end gap-0.5 overflow-x-auto px-2 pt-1 no-scrollbar" onWheel={wheelToHorizontal} role="tablist" aria-label="Tabs">
       {tabs.map((t, i) => {
         const active = t.id === activeId;
         const pane = t.panes[t.split ? t.active : 0]!;
