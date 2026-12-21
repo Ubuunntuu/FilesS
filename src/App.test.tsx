@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import App from "./App";
-import { resetFs } from "./test/fakeBackend";
+import { labels, resetFs } from "./test/fakeBackend";
 import { useSelection } from "./store/dirs";
 import { DEFAULT_SETTINGS, cloneSettings, useSettings } from "./store/settings";
 import { useTabs } from "./store/tabs";
@@ -92,6 +92,19 @@ describe("App", () => {
     expect(screen.getByRole("menuitem", { name: /Calculate checksum/ })).toBeTruthy();
     fireEvent.click(screen.getByRole("menuitem", { name: /Properties/ }));
     expect(useUi.getState().dialogs.at(-1)?.type).toBe("properties");
+  });
+
+  it("applies a color label through the context submenu", async () => {
+    await renderApp();
+    const item = screen.getByText("a.txt").closest("[data-path]")!;
+    fireEvent.mouseDown(item, { button: 0 });
+    fireEvent.mouseUp(window);
+    fireEvent.contextMenu(item, { clientX: 10, clientY: 10 });
+    // "Color label" sits below several separators (regression: its submenu never opened).
+    fireEvent.mouseEnter(await screen.findByRole("menuitem", { name: /Color label/ }));
+    fireEvent.click(await screen.findByRole("menuitem", { name: /Red/ }));
+    await waitFor(() => expect(labels.get("/home/u/a.txt")).toBe("red"));
+    expect(await screen.findByTitle("Label: red")).toBeTruthy();
   });
 
   it("opens the settings window with categories", async () => {

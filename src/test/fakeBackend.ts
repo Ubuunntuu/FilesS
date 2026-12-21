@@ -11,11 +11,13 @@ interface Node {
 export const fs = new Map<string, Node>();
 export const calls: { cmd: string; args: Record<string, unknown> }[] = [];
 export let docs: Record<string, unknown> = {};
+export const labels = new Map<string, string>();
 
 export function resetFs(paths: Record<string, number | "dir"> = {}) {
   fs.clear();
   calls.length = 0;
   docs = {};
+  labels.clear();
   fs.set("/", { dir: true, size: 0, modified: 0 });
   fs.set("/home/u", { dir: true, size: 0, modified: 0 });
   fs.set("/home", { dir: true, size: 0, modified: 0 });
@@ -96,9 +98,15 @@ export async function fakeInvoke(cmd: string, args: Record<string, unknown>): Pr
     case "save_doc":
       docs[args.name as string] = args.value;
       return null;
+    case "set_label":
+      for (const p of args.paths as string[]) {
+        if (args.color) labels.set(p, args.color as string);
+        else labels.delete(p);
+      }
+      return null;
     case "meta_for_dir":
     case "meta_for_paths":
-      return {};
+      return Object.fromEntries([...labels].map(([p, label]) => [p, { label, tags: [] }]));
     case "undo_state":
       return { canUndo: false, canRedo: false, undoLabel: null, redoLabel: null };
     case "trash_list":

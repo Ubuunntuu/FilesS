@@ -26,6 +26,8 @@ path = "benchmarks/bench.rs"
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+# Already used by Tauri on Linux; needed to set the program name (Wayland app id).
+glib = "0.22"
 tauri = { version = "2", features = ["protocol-asset", "image-png"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"

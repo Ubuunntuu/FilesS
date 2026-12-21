@@ -100,7 +100,9 @@ function MenuList({ items, x, y, onDone, level = 0 }: { items: MenuItem[]; x: nu
   const selectable = items.map((it, i) => (it.id !== "-" && !it.disabled ? i : -1)).filter((i) => i >= 0);
 
   const openSub = (i: number) => {
-    const el = ref.current?.querySelectorAll<HTMLElement>("[data-mi]")[i];
+    // Look up by item index: separators are not buttons, so a positional
+    // lookup among buttons would be off by one per separator above the item.
+    const el = ref.current?.querySelector<HTMLElement>(`[data-mi="${i}"]`);
     if (!el) return;
     const r = el.getBoundingClientRect();
     setSub({ index: i, x: r.right - 4, y: r.top - 5 });
@@ -149,7 +151,7 @@ function MenuList({ items, x, y, onDone, level = 0 }: { items: MenuItem[]; x: nu
           ) : (
             <button
               key={it.id}
-              data-mi
+              data-mi={i}
               role="menuitem"
               disabled={it.disabled}
               className={`menu-item ${it.danger ? "!text-danger hover:!text-white" : ""}`}

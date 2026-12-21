@@ -82,6 +82,15 @@ pub fn create_window(app: &tauri::AppHandle, label: &str, path: Option<String>) 
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
+    // The Wayland app id (and X11 WM_CLASS) comes from the program name, which
+    // defaults to the binary name "filess". Desktops match it against the
+    // installed desktop file, FilesS.desktop, to find the taskbar icon; without
+    // a match KDE shows a generic icon. Must run before GTK initializes.
+    // Inside Flatpak the desktop file is named after the Flatpak app id.
+    match std::env::var("FLATPAK_ID") {
+        Ok(id) if !id.is_empty() => glib::set_prgname(Some(id.as_str())),
+        _ => glib::set_prgname(Some("FilesS")),
+    }
     let cli_path = std::env::args().skip(1).find(|a| !a.starts_with('-'));
     // Testing aid: quit automatically (used by automated UI checks and benchmarks).
     if let Some(ms) = std::env::var("FILESS_EXIT_AFTER_MS").ok().and_then(|v| v.parse::<u64>().ok()) {
