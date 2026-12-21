@@ -12,6 +12,9 @@
     </p>
   </description>
   <launchable type="desktop-id">io.github.ubuunntuu.FilesS.desktop</launchable>
+  <developer id="io.github.ubuunntuu">
+    <name>Ubuunntuu</name>
+  </developer>
   <url type="homepage">https://github.com/Ubuunntuu/FilesS</url>
   <content_rating type="oars-1.1"/>
   <releases>

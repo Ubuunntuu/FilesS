@@ -116,4 +116,6 @@ any distribution with WebKitGTK 4.1.
 
 ## License
 
-FilesS is licensed under the [Apache License, Version 2.0](LICENSE).
+Copyright 2026 Ubuunntuu.
+
+FilesS is licensed under the [Apache License, Version 2.0](LICENSE). See [NOTICE](NOTICE).
