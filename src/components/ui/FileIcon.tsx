@@ -45,12 +45,23 @@ const KIND_COLOR: Record<FileKind, string> = {
   other: "#8b93a1",
 };
 
+/** Color label palette (shared by items, menus, sidebar and filters). */
+export const LABEL_HEX: Record<string, string> = {
+  red: "#e5484d",
+  orange: "#f76b15",
+  yellow: "#f5c400",
+  green: "#30a46c",
+  blue: "#3e63dd",
+  purple: "#8e4ec6",
+  gray: "#8b93a1",
+};
+
 export const iconFor = (kind: FileKind) => KIND_ICON[kind] ?? File;
 
-/** Large, colored folder glyph used in grid view. */
-function FolderGlyph({ size, open }: { size: number; open?: boolean }) {
+/** Folder glyph, in the accent color or dyed with the item's color label. */
+function FolderGlyph({ size, open, color }: { size: number; open?: boolean; color: string }) {
   const Icon = open ? FolderOpen : Folder;
-  return <Icon size={size} strokeWidth={1.25} style={{ color: "var(--accent)", fill: "color-mix(in srgb, var(--accent) 22%, transparent)" }} />;
+  return <Icon size={size} strokeWidth={1.25} style={{ color, fill: `color-mix(in srgb, ${color} 30%, transparent)` }} />;
 }
 
 interface Props {
@@ -61,9 +72,13 @@ interface Props {
   video: boolean;
   pdf: boolean;
   open?: boolean;
+  /** Color label name; dyes folder and file glyphs (thumbnails get a badge). */
+  label?: string | null;
 }
 
-export const FileIcon = memo(function FileIcon({ entry, size, thumbnails, thumbSize, video, pdf, open }: Props) {
+export const FileIcon = memo(function FileIcon({ entry, size, thumbnails, thumbSize, video, pdf, open, label }: Props) {
+  const tint = label ? LABEL_HEX[label] : undefined;
+  const labelTitle = label ? `Label: ${label}` : undefined;
   const wantThumb = thumbnails && size >= 28 && canThumbnail(entry, video, pdf);
   const direct = thumbnails && size >= 28 && isDirectImage(entry) && !entry.trash;
   const [url, setUrl] = useState<string | null | undefined>(() => (wantThumb ? cachedThumb(entry, thumbSize) : undefined));
@@ -96,7 +111,7 @@ export const FileIcon = memo(function FileIcon({ entry, size, thumbnails, thumbS
 
   if (img) {
     return (
-      <span className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
+      <span className="relative inline-flex items-center justify-center" style={{ width: size, height: size }} title={labelTitle}>
         <img
           src={img}
           alt=""
@@ -109,22 +124,32 @@ export const FileIcon = memo(function FileIcon({ entry, size, thumbnails, thumbS
         {entry.kind === "video" && (
           <span className="absolute inset-x-0 bottom-0 mx-auto h-1 w-1/2 rounded-full bg-black/40" />
         )}
+        {tint && (
+          <span
+            className="absolute left-0 top-0 rounded-full ring-2 ring-panel"
+            style={{ background: tint, width: Math.max(8, size * 0.16), height: Math.max(8, size * 0.16) }}
+          />
+        )}
         {link}
       </span>
     );
   }
   if (entry.isDir) {
     return (
-      <span className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
-        <FolderGlyph size={size} open={open} />
+      <span className="relative inline-flex items-center justify-center" style={{ width: size, height: size }} title={labelTitle}>
+        <FolderGlyph size={size} open={open} color={tint ?? "var(--accent)"} />
         {link}
       </span>
     );
   }
   const Icon = KIND_ICON[entry.kind] ?? File;
   return (
-    <span className="relative inline-flex items-center justify-center" style={{ width: size, height: size }}>
-      <Icon size={size * 0.92} strokeWidth={size > 40 ? 1.1 : 1.6} style={{ color: KIND_COLOR[entry.kind] }} />
+    <span className="relative inline-flex items-center justify-center" style={{ width: size, height: size }} title={labelTitle}>
+      <Icon
+        size={size * 0.92}
+        strokeWidth={size > 40 ? 1.1 : 1.6}
+        style={{ color: tint ?? KIND_COLOR[entry.kind], fill: tint ? `color-mix(in srgb, ${tint} 22%, transparent)` : undefined }}
+      />
       {link}
     </span>
   );

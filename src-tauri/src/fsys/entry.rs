@@ -100,6 +100,11 @@ pub fn guess_mime(name: &str) -> String {
         "tgz" => Some("application/x-compressed-tar"),
         "iso" => Some("application/x-cd-image"),
         "log" => Some("text/x-log"),
+        // mime_guess maps .rpm to RealAudio ("audio/x-pn-realaudio-plugin").
+        "rpm" => Some("application/x-rpm"),
+        "deb" => Some("application/vnd.debian.binary-package"),
+        "flatpak" => Some("application/vnd.flatpak"),
+        "flatpakref" => Some("application/vnd.flatpak.ref"),
         _ => None,
     };
     if let Some(s) = special {
@@ -142,7 +147,10 @@ pub fn classify(mime: &str, name: &str, is_dir: bool) -> &'static str {
     if mime == "application/pdf" {
         return "pdf";
     }
-    if matches!(ext, "zip" | "tar" | "gz" | "tgz" | "bz2" | "xz" | "zst" | "7z" | "rar" | "lz" | "lzma") {
+    if matches!(
+        ext,
+        "zip" | "tar" | "gz" | "tgz" | "bz2" | "xz" | "zst" | "7z" | "rar" | "lz" | "lzma" | "rpm" | "deb" | "flatpak"
+    ) {
         return "archive";
     }
     if matches!(ext, "doc" | "docx" | "odt" | "rtf" | "xls" | "xlsx" | "ods" | "ppt" | "pptx" | "odp" | "epub") {
@@ -170,6 +178,9 @@ mod tests {
         assert_eq!(classify(&guess_mime("notes.txt"), "notes.txt", false), "text");
         assert_eq!(classify("inode/directory", "x", true), "folder");
         assert_eq!(guess_mime("README"), "application/octet-stream");
+        assert_eq!(guess_mime("FilesS-0.1.0-1.x86_64.rpm"), "application/x-rpm");
+        assert_eq!(classify(&guess_mime("x.rpm"), "x.rpm", false), "archive");
+        assert_eq!(classify(&guess_mime("x.deb"), "x.deb", false), "archive");
     }
 
     #[test]

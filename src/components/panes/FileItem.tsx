@@ -5,15 +5,7 @@ import type { FileEntry, FileMeta } from "../../lib/types";
 import { useFolderSize } from "../../hooks/useFolderSize";
 import { FileIcon } from "../ui/FileIcon";
 
-export const LABEL_HEX: Record<string, string> = {
-  red: "#e5484d",
-  orange: "#f76b15",
-  yellow: "#f5c400",
-  green: "#30a46c",
-  blue: "#3e63dd",
-  purple: "#8e4ec6",
-  gray: "#8b93a1",
-};
+export { LABEL_HEX } from "../ui/FileIcon";
 
 export interface ItemDisplay {
   iconSize: number;
@@ -87,11 +79,6 @@ function RenameInput({ entry, selectBase, onDone, className }: { entry: FileEntr
   );
 }
 
-function LabelDot({ meta }: { meta: FileMeta | undefined }) {
-  if (!meta?.label) return null;
-  return <span className="inline-block h-2 w-2 shrink-0 rounded-full" style={{ background: LABEL_HEX[meta.label] }} title={`Label: ${meta.label}`} />;
-}
-
 const stateClass = (p: { selected: boolean; focused: boolean; dropTarget: boolean; cut: boolean }) =>
   [
     p.dropTarget ? "!bg-accent/25 ring-2 ring-accent" : p.selected ? "bg-sel" : "hover:bg-hover",
@@ -119,13 +106,13 @@ export const GridItem = memo(function GridItem(p: ItemProps & { width: number; h
           video={display.video}
           pdf={display.pdf}
           open={p.dropTarget}
+          label={p.meta?.label}
         />
       </div>
       {p.renaming ? (
         <RenameInput entry={entry} selectBase={display.renameSelectsBase} onDone={(v) => p.onRename(entry, v)} className="w-full text-[12px]" />
       ) : (
         <div className="flex w-full min-w-0 items-start justify-center gap-1">
-          <LabelDot meta={p.meta} />
           <span
             className={`line-clamp-2 break-all text-center text-[12px] leading-[1.3] ${p.selected ? "font-medium" : ""} ${entry.hidden ? "opacity-70" : ""}`}
           >
@@ -174,14 +161,13 @@ export const ListItem = memo(function ListItem(p: ItemProps & { height: number; 
     >
       <div className="flex min-w-0 items-center gap-2">
         <span className="shrink-0">
-          <FileIcon entry={entry} size={display.iconSize} thumbnails={display.thumbnails} thumbSize={64} video={display.video} pdf={display.pdf} />
+          <FileIcon entry={entry} size={display.iconSize} thumbnails={display.thumbnails} thumbSize={64} video={display.video} pdf={display.pdf} label={p.meta?.label} />
         </span>
         {p.renaming ? (
           <RenameInput entry={entry} selectBase={display.renameSelectsBase} onDone={(v) => p.onRename(entry, v)} className="!text-left" />
         ) : (
           <>
             <span className={`truncate ${entry.hidden ? "opacity-70" : ""}`}>{displayName(entry, display.showExtensions)}</span>
-            <LabelDot meta={p.meta} />
             {p.meta?.tags.slice(0, 3).map((t) => (
               <span key={t} className="shrink-0 rounded-full bg-hover px-1.5 text-[10px] text-muted">
                 {t}
@@ -210,13 +196,12 @@ export const CompactItem = memo(function CompactItem(p: ItemProps & { width: num
       style={{ width: p.width - 4, height: p.height - 2, margin: "1px 2px" }}
       title={entry.name}
     >
-      <FileIcon entry={entry} size={Math.min(display.iconSize, 20)} thumbnails={false} thumbSize={0} video={false} pdf={false} />
+      <FileIcon entry={entry} size={Math.min(display.iconSize, 20)} thumbnails={false} thumbSize={0} video={false} pdf={false} label={p.meta?.label} />
       {p.renaming ? (
         <RenameInput entry={entry} selectBase={display.renameSelectsBase} onDone={(v) => p.onRename(entry, v)} className="!text-left" />
       ) : (
         <>
           <span className={`truncate ${entry.hidden ? "opacity-70" : ""}`}>{displayName(entry, display.showExtensions)}</span>
-          <LabelDot meta={p.meta} />
         </>
       )}
     </div>
