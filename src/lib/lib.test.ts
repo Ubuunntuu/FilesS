@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { applyRules, defaultRules, previewRenames } from "./batchRename";
 import { formatBytes, permissionString } from "./format";
-import { basename, breadcrumbs, dirname, expandHome, isWithin, join, splitExt, uniqueName } from "./paths";
+import { basename, breadcrumbs, crumbsToHide, dirname, expandHome, isWithin, join, splitExt, uniqueName } from "./paths";
 import { buildLookup, comboFromEvent, effectiveShortcuts, findConflicts, normalizeCombo } from "./shortcuts";
 import { filterEntries, groupEntries, sortEntries } from "./sort";
 import type { FileEntry } from "./types";
@@ -26,6 +26,15 @@ const e = (name: string, o: Partial<FileEntry> = {}): FileEntry => ({
 });
 
 describe("paths", () => {
+  it("folds middle breadcrumbs only when they do not fit", () => {
+    const w = [30, 80, 80, 80, 100];
+    expect(crumbsToHide(w, 400, 40)).toBe(0);
+    // 370 + 40 ellipsis: hide 80 -> 330 > 300, hide another -> 250 fits.
+    expect(crumbsToHide(w, 300, 40)).toBe(2);
+    expect(crumbsToHide(w, 100, 40)).toBe(3);
+    expect(crumbsToHide([30, 500], 100, 40)).toBe(0);
+  });
+
   it("splits and joins", () => {
     expect(basename("/a/b/c.txt")).toBe("c.txt");
     expect(dirname("/a/b/c.txt")).toBe("/a/b");

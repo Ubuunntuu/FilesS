@@ -54,6 +54,23 @@ export function breadcrumbs(p: string, home: string): Crumb[] {
   return crumbs;
 }
 
+/**
+ * How many crumbs after the first to fold into a "…" menu so the rest fit in
+ * `available` pixels. The first (root/home) and last (current) crumb always
+ * stay visible; when even that is too wide, the last crumb truncates instead.
+ */
+export function crumbsToHide(widths: number[], available: number, ellipsisWidth: number): number {
+  const total = widths.reduce((a, b) => a + b, 0);
+  if (total <= available || widths.length <= 2) return 0;
+  let shown = total + ellipsisWidth;
+  const max = widths.length - 2;
+  for (let h = 1; h <= max; h++) {
+    shown -= widths[h]!;
+    if (shown <= available) return h;
+  }
+  return max;
+}
+
 /** "photo.jpg" → ["photo", ".jpg"]; handles .tar.gz and dotfiles. */
 export function splitExt(name: string, isDir = false): [string, string] {
   if (isDir) return [name, ""];

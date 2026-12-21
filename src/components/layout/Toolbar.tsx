@@ -157,6 +157,7 @@ function SearchBox({ size }: { size: number }) {
   const [value, setValue] = useState("");
   const [advanced, setAdvanced] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
+  const [focused, setFocused] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -169,17 +170,30 @@ function SearchBox({ size }: { size: number }) {
 
   const active = !!pane.search || !!pane.filter;
   const disabled = isSpecial(pane.path) && !pane.search;
+  // Compact until used, so the location bar gets the room.
+  const expanded = focused || active || !!value || advanced;
 
   return (
-    <div className="relative flex w-[clamp(140px,22vw,280px)] items-center">
+    <div
+      className={`relative flex shrink-0 items-center transition-[width] duration-150 ${
+        expanded ? "w-[clamp(180px,24vw,280px)]" : "w-[34px]"
+      }`}
+    >
       <Search size={14} className="pointer-events-none absolute left-2.5 text-faint" />
       <input
         ref={inputRef}
-        className="field selectable !h-[30px] !pl-8 !pr-14"
+        className={`field selectable !h-[30px] !pl-8 ${expanded ? "!pr-14" : "cursor-pointer !pr-0 placeholder:text-transparent"}`}
         placeholder={disabled ? "Filter" : "Filter or search…"}
+        title={expanded ? undefined : "Filter or search"}
         value={value}
-        onFocus={() => setShowHistory(true)}
-        onBlur={() => setTimeout(() => setShowHistory(false), 150)}
+        onFocus={() => {
+          setFocused(true);
+          setShowHistory(true);
+        }}
+        onBlur={() => {
+          setFocused(false);
+          setTimeout(() => setShowHistory(false), 150);
+        }}
         onChange={(e) => {
           setValue(e.target.value);
           if (!pane.search) useTabs.getState().updatePane(pane.id, (p) => ({ ...p, filter: e.target.value }));
@@ -201,7 +215,7 @@ function SearchBox({ size }: { size: number }) {
         }}
         aria-label="Filter or search"
       />
-      <div className="absolute right-1 flex items-center">
+      <div className={`absolute right-1 items-center ${expanded ? "flex" : "hidden"}`}>
         {pane.search?.running && <Loader2 size={13} className="mr-1 animate-spin text-accent" />}
         {active && (
           <button
@@ -216,7 +230,7 @@ function SearchBox({ size }: { size: number }) {
             <X size={13} />
           </button>
         )}
-        <button className="icon-btn !h-6 !min-w-6" onClick={() => setAdvanced(true)} title="Advanced search" aria-label="Advanced search" disabled={disabled}>
+        <button className="icon-btn !h-6 !min-w-6" onMouseDown={(e) => e.preventDefault()} onClick={() => setAdvanced(true)} title="Advanced search" aria-label="Advanced search" disabled={disabled}>
           <SlidersHorizontal size={Math.min(size - 4, 14)} />
         </button>
       </div>
