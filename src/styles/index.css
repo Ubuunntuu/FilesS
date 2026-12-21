@@ -133,6 +133,15 @@ select,
   outline: 2px solid var(--accent);
   outline-offset: 1px;
 }
+/* The file area shows focus through the focused item's highlight (and the
+   active-pane marker in split view), not a box around the whole view. This
+   must live here: unlayered rules beat Tailwind's `outline-none` utility. */
+[data-pane]:focus,
+[data-pane]:focus-visible,
+[role="menu"]:focus-visible,
+[role="dialog"]:focus-visible {
+  outline: none;
+}
 button:focus:not(:focus-visible) {
   outline: none;
 }
