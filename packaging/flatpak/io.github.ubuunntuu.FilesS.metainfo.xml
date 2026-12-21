@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.ubuunntuu.FilesS</id>
+  <name>FilesS</name>
+  <summary>Fast, lightweight and customizable file manager</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <description>
+    <p>
+      FilesS is a file manager for Linux with tabs, split view, previews,
+      archives, search, an embedded terminal and extensive customization.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.ubuunntuu.FilesS.desktop</launchable>
+  <url type="homepage">https://github.com/Ubuunntuu/FilesS</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-21" type="development"/>
+  </releases>
+</component>

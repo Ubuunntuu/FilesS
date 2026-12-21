@@ -1,0 +1,38 @@
+id: io.github.ubuunntuu.FilesS
+runtime: org.gnome.Platform
+runtime-version: '48'
+sdk: org.gnome.Sdk
+command: filess
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  - --share=network
+  # A file manager needs access to the user's files and mounted volumes.
+  - --filesystem=host
+  - --filesystem=xdg-run/gvfs
+  - --filesystem=xdg-run/gvfsd
+  - --talk-name=org.gtk.vfs.*
+  - --system-talk-name=org.freedesktop.UDisks2
+  # Launching other applications and the embedded terminal's host shell.
+  - --talk-name=org.freedesktop.Flatpak
+  - --talk-name=org.freedesktop.FileManager1
+modules:
+  - name: filess
+    buildsystem: simple
+    sources:
+      # Built beforehand with `npm run tauri build -- --bundles deb`.
+      - type: file
+        path: ../../src-tauri/target/release/bundle/deb/FilesS_0.1.0_amd64.deb
+        dest-filename: filess.deb
+      - type: file
+        path: io.github.ubuunntuu.FilesS.metainfo.xml
+    build-commands:
+      - ar -x filess.deb
+      - tar -xf data.tar.gz
+      - install -Dm755 usr/bin/filess /app/bin/filess
+      - install -Dm644 usr/share/applications/FilesS.desktop /app/share/applications/io.github.ubuunntuu.FilesS.desktop
+      - desktop-file-edit --set-icon=io.github.ubuunntuu.FilesS /app/share/applications/io.github.ubuunntuu.FilesS.desktop
+      - for s in 32x32 128x128 256x256@2 512x512; do d=${s%@2}; [ -f usr/share/icons/hicolor/$s/apps/filess.png ] && install -Dm644 usr/share/icons/hicolor/$s/apps/filess.png /app/share/icons/hicolor/$d/apps/io.github.ubuunntuu.FilesS.png; done; true
+      - install -Dm644 io.github.ubuunntuu.FilesS.metainfo.xml /app/share/metainfo/io.github.ubuunntuu.FilesS.metainfo.xml
