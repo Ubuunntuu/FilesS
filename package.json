@@ -1,6 +1,7 @@
 {
   "name": "filess",
   "private": true,
+  "license": "Apache-2.0",
   "version": "0.1.0",
   "type": "module",
   "description": "FilesS — a fast, lightweight, customizable Linux file manager",

@@ -116,5 +116,4 @@ any distribution with WebKitGTK 4.1.
 
 ## License
 
-No license has been chosen yet, so the project currently has **no explicit
-open-source license**. A license will be added before the first stable release.
+FilesS is licensed under the [Apache License, Version 2.0](LICENSE).

@@ -15,4 +15,5 @@ All notable changes to FilesS are documented here. The format follows
   - Properties with a permission editor; Open With and default applications; custom actions; an embedded terminal.
   - Color labels, tags, batch rename, a duplicate finder, folder analysis, checksums and file comparison.
   - Quick, full and advanced settings; toolbar, sidebar, context-menu and keyboard customization.
-- Rust unit and integration tests, frontend tests, a benchmark binary and CI.
+- Rust unit and integration tests, frontend tests, a benchmark and CI.
+- Licensed under the Apache License 2.0.

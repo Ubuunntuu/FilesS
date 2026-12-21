@@ -6,7 +6,7 @@ _Last updated: 2026-12-21_
 
 **Phase 8–9 (packaging and repository preparation).** Phases 1–7 are complete,
 with the open items listed below. FilesS is usable day to day but is
-**pre-release (0.1.0)**. No license has been chosen yet, so there is no stable release.
+**pre-release (0.1.0)**, licensed under Apache-2.0; no stable release has been tagged yet.
 
 ## Completed
 
@@ -30,6 +30,7 @@ with the open items listed below. FilesS is usable day to day but is
 | Quick settings, full settings (14 categories), advanced settings; toolbar editor; themes | ✅ |
 | RPM, DEB and AppImage built and inspected | ✅ |
 | Docs, CI workflow | ✅ |
+| License: Apache-2.0 (`LICENSE`) | ✅ |
 
 ## Incomplete or not yet verified
 
@@ -39,7 +40,6 @@ with the open items listed below. FilesS is usable day to day but is
 - **Thumbnail previews for office documents:** only text is extracted; there is no rendered page.
 - **Network:** connecting goes through `gio mount`, so it needs GVfs backends on the host. Browsing *available* SMB shares (discovery) is not implemented; you enter an address.
 - **RAR creation:** not supported; extraction needs `7z`.
-- **License:** not chosen yet; this needs the owner's decision.
 
 ## Known issues
 
@@ -95,5 +95,5 @@ does not run while a window is hidden. Startup went from about 4.2 s to the figu
 
 1. Install and test the RPM (needs root), and confirm the window icon on Wayland.
 2. Build and test the Flatpak once `flatpak-builder` is available.
-3. Choose a license (owner decision), then tag v0.1.0 and publish a GitHub release.
+3. Tag v0.1.0 and publish a GitHub release once packages are verified on an installed system.
 4. More component tests (dialogs, settings editors) and accessibility review.

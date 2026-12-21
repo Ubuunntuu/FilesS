@@ -25,6 +25,8 @@
     }
   },
   "bundle": {
+    "license": "Apache-2.0",
+    "licenseFile": "../LICENSE",
     "active": true,
     "targets": ["rpm", "appimage", "deb"],
     "category": "Utility",

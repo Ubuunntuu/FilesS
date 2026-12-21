@@ -4,6 +4,7 @@
   <name>FilesS</name>
   <summary>Fast, lightweight and customizable file manager</summary>
   <metadata_license>CC0-1.0</metadata_license>
+  <project_license>Apache-2.0</project_license>
   <description>
     <p>
       FilesS is a file manager for Linux with tabs, split view, previews,
